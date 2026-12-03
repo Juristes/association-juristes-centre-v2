@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Association Tunisienne des Juristes du Centre</title>
+  <style>
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-soft: #f1f5f9;
+      --ink: #0f172a;
+      --muted: #475569;
+      --accent: #1e3a8a;
+      --accent-soft: #eff6ff;
+      --border: #e2e8f0;
+      --radius: 16px;
+      --shadow: 0 10px 30px rgba(15, 23, 42, 0.06);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .container {
+      width: min(1120px, 92%);
+      margin: 0 auto;
+    }
+
+    /* Header */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 14px 0;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--ink);
+      font-weight: 700;
+      font-size: 1.2rem;
+      line-height: 1.25;
+    }
+
+    .brand img {
+      width: 68px;
+      height: 68px;
+      object-fit: contain;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      padding: 2px;
+      flex-shrink: 0;
+    }
+
+    nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--muted);
+      font-weight: 500;
+      font-size: 0.95rem;
+      padding: 7px 12px;
+      border-radius: 999px;
+      transition: background 0.2s ease, color 0.2s ease;
+    }
+
+    nav a:hover {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    /* Hero */
+    .hero {
+      padding: 56px 0 48px;
+      background: linear-gradient(180deg, #ffffff 0%, var(--bg) 100%);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+      font-size: 0.85rem;
+      padding: 6px 14px;
+      border-radius: 999px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 4vw, 2.9rem);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      max-width: 24ch;
+      margin-bottom: 16px;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 1.05rem;
+      max-width: 64ch;
+      margin-bottom: 24px;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      padding: 12px 20px;
+      border-radius: 12px;
+      transition: transform 0.15s ease, opacity 0.2s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border: 1px solid var(--border);
+    }
+
+    /* Sections */
+    section {
+      padding: 56px 0;
+    }
+
+    .section-head {
+      margin-bottom: 24px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(1.5rem, 2.8vw, 2.05rem);
+      letter-spacing: -0.015em;
+      margin-bottom: 14px;
+    }
+
+    .section-head > p {
+      color: var(--muted);
+      max-width: 64ch;
+    }
+
+    .about-ar {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-right: 4px solid var(--accent);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .about-ar p {
+      color: var(--ink);
+      font-size: 1.04rem;
+      line-height: 1.85;
+      margin-bottom: 10px;
+    }
+
+    .about-ar p:last-child {
+      margin-bottom: 0;
+    }
+
+    /* Members */
+    .members-box {
+      margin-top: 22px;
+      margin-bottom: 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .members-box h3 {
+      font-size: 1.15rem;
+      color: var(--accent);
+      margin-bottom: 12px;
+    }
+
+    .members-box ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+
+    .members-box li {
+      background: var(--surface-soft);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px 16px;
+      font-size: 0.98rem;
+    }
+
+    /* Grid & Cards */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .card h3 {
+      font-size: 1.15rem;
+      margin-bottom: 8px;
+      color: var(--ink);
+    }
+
+    .card p {
+      color: var(--muted);
+      font-size: 0.96rem;
+    }
+
+    /* Contact & Footer */
+    .contact-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .contact-box p {
+      color: var(--muted);
+      margin-bottom: 10px;
+    }
+
+    .contact-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .contact-box a {
+      color: var(--accent);
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    footer {
+      padding: 28px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+      background: var(--surface);
+    }
+
+    .footer-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    @media (min-width: 768px) {
+      .nav-wrap {
+        flex-direction: row;
+        align-items: center;
+        justify-content: space-between;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header id="accueil">
+    <div class="container nav-wrap">
+      <a href="#accueil" class="brand">
+        <img src="IMG-20261203-WA0013.jpg" alt="Logo Association Tunisienne des Juristes du Centre" />
+        <span>Association Tunisienne des Juristes du Centre</span>
+      </a>
+      <nav aria-label="Navigation principale">
+        <a href="#a-propos">À propos</a>
+        <a href="#ressources">Ressources</a>
+        <a href="#evenements">Événements</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container">
+      <span class="hero-badge">Vie juridique &amp; communautaire</span>
+      <h1>Ressources juridiques et échanges de la communauté</h1>
+      <p>L'Association Tunisienne des Juristes du Centre réunit des membres, chercheurs, praticiens et étudiants autour du partage juridique, de la formation et de l'entraide.</p>
+      <div class="actions">
+        <a href="#ressources" class="btn btn-primary">Découvrir les ressources</a>
+        <a href="#contact" class="btn btn-secondary">Nous contacter</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="a-propos">
+    <div class="container">
+      <div class="section-head">
+        <h2>À propos de l'association</h2>
+        <div dir="rtl" lang="ar" class="about-ar">
+          <p>تعمل الجمعية التونسية للحقوقيين بالوسط على خدمة الشأن القانوني بما أسهم في التعريف بأهدافها وتوجهاتها العلمية.</p>
+          <p>وتسعى إلى تعزيز المعرفة القانونية ودعم البحث العلمي والتكوين المختص.</p>
+        </div>
+      </div>
+
+      <div dir="rtl" lang="ar" class="members-box">
+        <h3>أعضاء الجمعية</h3>
+        <ul>
+          <li><strong>غسان العيادي</strong> — رئيس الجمعية</li>
+          <li><strong>فريال صادقي</strong> — المنسق العام للجمعية</li>
+        </ul>
+      </div>
+
+      <div class="grid">
+        <article class="card">
+          <h3>Entraide académique</h3>
+          <p>Fiches, méthodes, corrigés et partage de connaissances pour accompagner les parcours juridiques.</p>
+        </article>
+        <article class="card">
+          <h3>Vie juridique</h3>
+          <p>Conférences, ateliers, débats et rencontres autour de l'actualité et de la pratique du droit.</p>
+        </article>
+        <article class="card">
+          <h3>Communauté ouverte</h3>
+          <p>Un espace clair et accessible pour collaborer, échanger et faire rayonner l'association.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="ressources">
+    <div class="container">
+      <div class="section-head">
+        <h2>Ressources</h2>
+        <p>Documents, repères et publications utiles pour les membres et les personnes intéressées.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Documentation &amp; repères</h3>
+          <p>Retrouvez ici les supports, textes et références partagés par l'association.</p>
+        </article>
+        <article class="card">
+          <h3>Accompagnement</h3>
+          <p>Des orientations pratiques pour soutenir l'apprentissage et la réflexion juridique.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="evenements">
+    <div class="container">
+      <div class="section-head">
+        <h2>Événements</h2>
+        <p>Rencontres, séminaires et initiatives organisés par l'association.</p>
+      </div>
+      <div class="grid">
+        <article class="card">
+          <h3>Rencontres &amp; ateliers</h3>
+          <p>Les prochaines activités et annonces de l'association seront publiées ici.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact">
+    <div class="container">
+      <div class="section-head">
+        <h2>Contact</h2>
+        <p>Entrez en relation avec l'Association Tunisienne des Juristes du Centre.</p>
+      </div>
+      <div class="contact-box">
+        <p>Pour toute question ou proposition de collaboration, contactez l'association via ses canaux officiels.</p>
+        <p><a href="#accueil">Retour en haut de la page</a></p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="container footer-wrap">
+      <span>Association Tunisienne des Juristes du Centre</span>
+      <span>Tous droits réservés</span>
+    </div>
+  </footer>
+</body>
+</html>
